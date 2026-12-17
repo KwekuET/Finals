@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>Connect Four</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="topbar" class="hidden">
+        <h1 class="logo">Connect Four</h1>
+        <span id="topUser"></span>
+        <b id="topCoins"></b>
+        <button class="btn" onclick="goMenu()">Main Menu</button>
+        <button class="btn btn-red" onclick="logout()">Logout</button>
+    </header>
+
+    <main>
+        <section id="screen-login" class="screen card">
+            <h1>Connect Four</h1>
+            <h2>Login</h2>
+            <label><b>Username</b> <input id="loginUser" type="text"></label>
+            <label><b>Password</b> <input id="loginPass" type="password"></label>
+            <label class="check"><input id="rememberMe" type="checkbox"> Remember username</label>
+            <div class="row">
+                <button class="btn" onclick="login()">Login</button>
+                <button class="btn btn-alt" onclick="showCreate()">Create Account</button>
+            </div>
+        </section>
+
+        <section id="screen-create" class="screen card hidden">
+            <h2>Create Account</h2>
+            <label><b>Username</b> <input id="newUser" type="text" maxlength="16"></label>
+            <label><b>Password</b> <input id="newPass" type="password"></label>
+            <p><b>Pick your chip color:</b></p>
+            <div id="newColors" class="swatches"></div>
+            <label><b>Pick a symbol for your chips</b> <select id="newSymbol"></select></label>
+            <div class="preview-row"><b>Preview:</b> <div id="newPreview" class="chip preview"></div></div>
+            <div class="row">
+                <button class="btn" onclick="createAccount()">Create Account</button>
+                <button class="btn btn-alt" onclick="showLogin()">Back to Login</button>
+            </div>
+        </section>
+
+        <section id="screen-menu" class="screen card hidden">
+            <h2>Main Menu</h2>
+            <div class="menu-buttons">
+                <button class="btn big" onclick="startGame('cpu')">Computer Battle</button>
+                <button class="btn big" onclick="startGame('pvp')">Live PvP Battle</button>
+                <button class="btn big" onclick="openLeaderboard()">Leaderboards</button>
+                <button class="btn big" onclick="openAccount()">Account Details</button>
+                <button class="btn big" onclick="openInventory()">Inventory</button>
+                <button class="btn big" onclick="openStore()">Store</button>
+                <button class="btn big" onclick="showScreen('help')">How to Play</button>
+            </div>
+        </section>
+
+        <section id="screen-game" class="screen card hidden">
+            <div id="gamePlayers" class="players"></div>
+            <h3 id="gameStatus" class="status">Loading...</h3>
+            <div class="board-wrap">
+                <div class="hover-row"><div id="hoverChip" class="chip off"></div></div>
+                <div id="board" class="board"></div>
+                <div id="banner" class="banner hidden"></div>
+            </div>
+            <div id="cheatBar" class="cheat-bar hidden"></div>
+            <p class="hint">Mouse: point at a column and click to drop.
+                Keyboard: Left / Right arrow keys (or A / D) to pick a column, Down arrow / S (or Enter / Space) to drop.</p>
+            <button class="btn btn-alt" onclick="goMenu()">Leave to Main Menu</button>
+        </section>
+
+        <section id="screen-leaderboard" class="screen card hidden">
+            <h2>Leaderboard</h2>
+            <p>Ranked by total wins (Computer Battles and PvP combined).</p>
+            <table>
+                <thead><tr><th>Rank</th><th>Username</th><th>Wins</th><th>Losses</th></tr></thead>
+                <tbody id="leaderBody"></tbody>
+            </table>
+            <button class="btn btn-alt" onclick="goMenu()">Close</button>
+        </section>
+
+        <section id="screen-account" class="screen card hidden">
+            <h2>Account Details</h2>
+            <div id="accountInfo"></div>
+            <h3>Change your chips</h3>
+            <div id="accColors" class="swatches"></div>
+            <label><b>Symbol</b> <select id="accSymbol"></select></label>
+            <div class="row">
+                <button class="btn" onclick="saveChipStyle()">Save Chip Style</button>
+                <button class="btn btn-alt" onclick="goMenu()">Close</button>
+            </div>
+        </section>
+
+        <section id="screen-inventory" class="screen card hidden">
+            <h2>Inventory</h2>
+            <h3>Upgrades (click to turn on / off)</h3>
+            <div id="invUpgrades" class="item-list"></div>
+            <h3>Cheat Items (use them during Computer Battles)</h3>
+            <div id="invCheats" class="item-list"></div>
+            <button class="btn btn-alt" onclick="goMenu()">Close</button>
+        </section>
+
+        <section id="screen-store" class="screen card hidden">
+            <h2>Store</h2>
+            <h3>Your balance: <span id="storeCoins"></span> coins</h3>
+            <div id="storeItems" class="item-list"></div>
+            <button class="btn btn-alt" onclick="goMenu()">Close</button>
+        </section>
+
+        <section id="screen-help" class="screen card hidden">
+            <h2>How to Play</h2>
+            <ul>
+                <li>Take turns dropping chips into the 7 columns. A chip falls to the lowest empty space.</li>
+                <li>The first player to get four in a row (across, up-and-down, or diagonal) wins.
+                    A full board with no winner is a draw.</li>
+                <li>Mouse: point at a column and click to drop. Keyboard: Left / Right arrow keys or A / D to move,
+                    Down arrow or S (or Enter / Space) to drop.</li>
+                <li>Every win earns 50 coins to spend in the Store.</li>
+                <li>Leaving a game early (Main Menu or Logout) counts as a forfeit, which is a loss.</li>
+                <li>In PvP, if someone loses their internet connection, the game is cancelled and
+                    doesn't count for anyone.</li>
+                <li>Cheat items (Computer Battles only): Undo takes back your last move, Bomb blows up
+                    a computer chip, Clear Column empties a column, Freeze blocks a column for 4 turns.
+                    Using one doesn't use up your turn.</li>
+            </ul>
+            <button class="btn btn-alt" onclick="goMenu()">Close</button>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
