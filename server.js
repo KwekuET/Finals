@@ -5,7 +5,7 @@ const path = require("path");
 const { WebSocketServer } = require("ws");
 
 const app = express();
-const web_files = express.static(path.join(__dirname, "public"));
+const web_files = express.static(__dirname);
 app.use(web_files);
 
 const server = http.createServer(app);
