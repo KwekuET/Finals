@@ -1,0 +1,13 @@
+{
+  "name": "connect-four",
+  "version": "1.0.0",
+  "description": "Online Connect Four game - final project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.18.0"
+  }
+}
