@@ -1,0 +1,321 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: #222222;
+    background-color: #cfe3f5;
+}
+body.bg_sunset { background-color: #ffc896; }
+body.bg_space { background-color: #1c1f45; }
+
+main {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    width: 760px;
+    padding: 20px;
+    background-color: white;
+    border: 2px solid #444444;
+}
+
+h1, h2, h3 { margin-top: 0; }
+
+label {
+    display: block;
+    margin: 12px 0;
+}
+
+input[type="text"], input[type="password"], select {
+    display: block;
+    width: 95%;
+    margin-top: 4px;
+    padding: 8px;
+    font-size: 18px;
+    border: 2px solid #777777;
+    background-color: white;
+}
+input[type="checkbox"] { width: 20px; height: 20px; }
+label.check { display: flex; gap: 8px; }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+.btn {
+    font-size: 18px;
+    padding: 8px 16px;
+    border: 2px solid #12398f;
+    background-color: #1e5bd8;
+    color: white;
+}
+.btn-alt { background-color: white; color: #12398f; }
+.btn-red { background-color: #d32f2f; border-color: #8e1b1b; }
+.btn.on { background-color: #2e7d32; border-color: #1b5e20; color: white; }
+
+.btn:hover, .btn:focus {
+    background-color: #ffcc00;
+    color: #222222;
+    border-color: #997a00;
+}
+.btn:active {
+    background-color: #12398f;
+    color: #ffcc00;
+}
+.btn:disabled {
+    background-color: #bbbbbb;
+    color: #eeeeee;
+    border-color: #888888;
+}
+
+input[type="text"]:hover, input[type="password"]:hover, select:hover {
+    border-color: #ff9800;
+    background-color: #fff8e6;
+}
+input[type="text"]:focus, input[type="password"]:focus, select:focus {
+    border-color: #1e5bd8;
+    background-color: #e8f0ff;
+}
+input[type="text"]:active, input[type="password"]:active, select:active { background-color: #d6e4ff; }
+label.check:hover { color: #1e5bd8; text-decoration-line: underline; }
+input[type="checkbox"]:active { transform: scale(0.85); }
+
+#topbar {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 10px 20px;
+    background-color: #12398f;
+    color: white;
+}
+#topbar .logo { margin: 0 auto 0 0; font-size: 24px; }
+#topUser, #topCoins { padding-top: 8px; }
+
+.menu-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn.big { width: 230px; padding: 18px; }
+
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatch {
+    width: 40px;
+    height: 40px;
+    border: 3px solid white;
+}
+.swatch:hover, .swatch:focus { border-color: #ffcc00; }
+.swatch:active { border-color: #12398f; }
+.swatch.selected { border: 4px solid #222222; }
+
+.preview-row { display: flex; gap: 12px; margin: 12px 0; }
+
+#screen-game { text-align: center; }
+
+.players { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+.player { display: flex; gap: 8px; padding: 4px 10px; }
+.player.turn { background-color: #ffeb99; }
+
+.status { margin: 10px 0; height: 30px; }
+.status.warn { color: #c62828; }
+
+.board-wrap { position: relative; display: inline-block; }
+.hover-row { position: relative; height: 64px; }
+
+.board {
+    --board-color: #1e5bd8;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    width: 448px;
+    padding: 10px;
+    background-color: var(--board-color);
+}
+.board.board_ocean { --board-color: #0e9f9a; }
+.board.board_midnight { --board-color: #3b1f6b; }
+.board.board_gold { --board-color: #d4a017; }
+
+.cell { position: relative; width: 64px; height: 64px; }
+.board.targeting .cell:hover { background-color: #ffffff50; }
+
+.hole {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: #e8eefc;
+}
+
+.chip {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    font-size: 24px;
+    color: #333333;
+}
+.chip.glow { box-shadow: 0 0 12px 5px #fff7a1; }
+.chip.win { border: 4px solid white; width: 44px; height: 44px; }
+.chip.preview { position: relative; top: 0; left: 0; }
+.chip.mini { position: relative; top: 0; left: 0; width: 30px; height: 30px; font-size: 14px; }
+
+#hoverChip { transition: left 0.15s ease-out; }
+#hoverChip.off { display: none; }
+
+.board.shake { animation-name: shake; animation-duration: 0.3s; }
+@keyframes shake {
+    0% { transform: translate(0px, 0px); }
+    25% { transform: translate(-6px, 0px); }
+    75% { transform: translate(6px, 0px); }
+    100% { transform: translate(0px, 0px); }
+}
+#hoverChip.no { animation-name: noNo; animation-duration: 0.4s; }
+@keyframes noNo {
+    0% { margin-left: 0; }
+    25% { margin-left: -12px; }
+    50% { margin-left: 12px; }
+    75% { margin-left: -8px; }
+    100% { margin-left: 0; }
+}
+.flash {
+    position: absolute;
+    top: 10px;
+    width: 60px;
+    height: 380px;
+    border: 2px solid #ff8a80;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    font-size: 16px;
+    background-color: transparent;
+    color: transparent;
+    animation-name: flash;
+    animation-duration: 0.7s;
+}
+@keyframes flash {
+    0% { background-color: transparent; color: transparent; }
+    50% { background-color: #ff0000a0; color: white; }
+    100% { background-color: transparent; color: transparent; }
+}
+
+.ice {
+    position: absolute;
+    top: 10px;
+    width: 60px;
+    height: 376px;
+    padding-top: 4px;
+    background-color: #96dcff90;
+    border: 2px solid #e0f7ff;
+    color: #01579b;
+    font-size: 14px;
+    text-align: center;
+}
+.ice.grow {
+    animation-name: iceGrow;
+    animation-duration: 0.8s;
+    animation-timing-function: ease-out;
+}
+@keyframes iceGrow {
+    0% { top: 390px; height: 0px; }
+    100% { top: 10px; height: 376px; }
+}
+
+.chip.float-away {
+    animation-name: floatAway;
+    animation-duration: 0.7s;
+    animation-timing-function: ease-in;
+}
+@keyframes floatAway {
+    to { transform: translate(0px, -300px) scale(0.2); }
+}
+
+.chip.explode { animation-name: explode; animation-duration: 0.7s; }
+@keyframes explode {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.4); background-color: orange; }
+    100% { transform: scale(0) rotate(200deg); }
+}
+.boom {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #ff9800;
+    transform: scale(0);
+    animation-name: boom;
+    animation-duration: 0.7s;
+    animation-timing-function: ease-out;
+}
+@keyframes boom {
+    0% { transform: scale(0); }
+    60% { transform: scale(2.2); }
+    100% { transform: scale(0); }
+}
+
+.chip.spin-away {
+    animation-name: spinAway;
+    animation-duration: 0.6s;
+    animation-timing-function: ease-in;
+}
+@keyframes spinAway {
+    to { transform: rotate(540deg) scale(0); }
+}
+
+.banner {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    width: 360px;
+    transform: translate(-50%, -50%);
+    padding: 16px;
+    background-color: white;
+    border: 4px solid #ffcc00;
+    text-align: center;
+}
+.banner.lose { border-color: #d32f2f; }
+.banner h2 { font-size: 28px; margin: 0; }
+.banner p { margin: 6px 0 12px 0; }
+.banner.slide-in {
+    animation-name: slideIn;
+    animation-duration: 0.8s;
+    animation-timing-function: ease-out;
+}
+@keyframes slideIn {
+    0% { transform: translate(-50%, -400%); }
+    100% { transform: translate(-50%, -50%); }
+}
+
+.cheat-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
+.hint { font-size: 16px; }
+
+table { width: 100%; border-spacing: 0; margin: 12px 0; }
+th, td {
+    padding: 8px;
+    text-align: left;
+    border-style: solid;
+    border-color: #cccccc;
+    border-width: 0 0 1px 0;
+}
+th { background-color: #12398f; color: white; }
+tr.me td { background-color: #ffeb99; }
+
+#accountInfo p { margin: 6px 0; }
+
+.item-list { display: flex; flex-direction: column; gap: 8px; margin: 0 0 18px 0; }
+.item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    border: 1px solid #aaaaaa;
+}
+.item.locked { background-color: #eeeeee; color: #888888; }
+.desc { font-size: 15px; color: #555555; }
+
+.hidden { display: none; }
+#topbar.hidden { display: none; }
